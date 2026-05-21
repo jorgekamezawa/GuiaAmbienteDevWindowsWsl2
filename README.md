@@ -47,11 +47,37 @@ Quando terminar, vai pedir para criar usuário e senha do Ubuntu. Cria um nome d
 
 > **Por que Ubuntu?** É a distro com maior suporte a ferramentas de desenvolvimento, mais tutoriais disponíveis, e pacotes mais atualizados via `apt`. Para o uso com Kotlin, Docker e Angular é a escolha mais segura.
 
-### 1.2 Tela de boas-vindas do WSL
+### 1.2 Configuração de teclado (US International)
+
+Na instalação do Windows, selecione **US** como teclado padrão.
+Após o Windows instalado, configure o US International:
+
+**Settings → Time & Language → Language → English (United States) 
+→ Options → Add a keyboard → United States-International**
+
+Depois remove os outros layouts (US normal e ABNT2) — deixa só o US International.
+
+O US International mantém todos os símbolos de programação no lugar correto
+e adiciona suporte a acentos e ç via dead keys:
+
+| Digite | Resultado |
+|--------|-----------|
+| `'` + `e` | é |
+| `'` + `a` | á |
+| `'` + `c` | ç |
+| `~` + `a` | ã |
+| `~` + `o` | õ |
+| `^` + `e` | ê |
+| `` ` `` + `a` | à (crase) |
+| `'` + `espaço` | ' (apóstrofo normal) |
+
+> A tecla `` ` `` fica no canto superior esquerdo (mesma tecla do `~` sem Shift).
+
+### 1.3 Tela de boas-vindas do WSL
 
 Após a instalação, pode aparecer uma janela de **"Welcome to Windows Subsystem for Linux"** com várias opções no menu esquerdo. Essa janela é apenas um guia informativo — **pode fechar sem configurar nada**.
 
-### 1.3 Configurar limites de memória
+### 1.4 Configurar limites de memória
 
 Se a janela de boas-vindas tiver uma engrenagem de configurações, você pode configurar os limites de memória por lá diretamente. Caso contrário, cria manualmente o arquivo `C:\Users\SEU_USUARIO\.wslconfig`:
 
@@ -715,6 +741,17 @@ Baixa o arquivo `PowerToysSetup-x.xx.x-x64.exe` e instala normalmente.
 ### Clipboard History (histórico de área de transferência)
 
 Ativa com **Win+V** — na primeira vez vai pedir para habilitar. Após ativado, `Win+V` mostra tudo que você copiou e permite colar qualquer item anterior.
+
+### WinRAR
+
+Instala via winget no PowerShell:
+
+```powershell
+winget install --id RARLab.WinRAR
+```
+
+> O Windows extrai `.zip`, `.tar`, `.gz` e `.rar` nativamente pelo Explorer
+> sem precisar do WinRAR. Instale apenas se precisar **criar** arquivos `.rar`.
 
 ### Alias úteis no ~/.zshrc
 
